@@ -219,6 +219,66 @@ h1 span+span i{animation-delay:.09s}
 .live .blink{animation:bl 2.4s infinite;animation-delay:var(--dl,0s)}
 @keyframes bl{0%,60%,100%{opacity:1}75%{opacity:.25}}
 
+
+/* AmbientSense feature */
+#ambientsense{background:linear-gradient(180deg,rgba(5,10,23,.72),rgba(5,10,23,.9));border-block:1px solid var(--line)}
+.amb-eyebrow{font:600 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+#ambientsense h2{max-width:19ch}.amb-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.amb-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;counter-reset:amb}
+.amb-step{padding:24px;min-height:230px}.amb-step::before{counter-increment:amb;content:"0" counter(amb);display:block;font:600 13px var(--mono);color:var(--green);margin-bottom:42px}
+.amb-step h3,.amb-event h3,.amb-panel h3{font-size:21px;margin-bottom:10px}
+.amb-step p,.amb-event p,.amb-panel p,.amb-panel li{color:var(--soft);font-size:16px}
+.amb-events{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}.amb-event{padding:26px}
+.amb-code{display:inline-flex;font:600 13px var(--mono);color:var(--green-ink);background:var(--green);border-radius:7px;padding:5px 9px;margin-bottom:22px}
+.amb-sensors{font:500 13px/1.5 var(--mono);color:var(--ice);margin:16px 0;padding-top:16px;border-top:1px solid var(--line)}
+.amb-detail{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}.amb-panel{padding:28px}
+.amb-panel ul{display:grid;gap:10px;margin-top:14px}.amb-panel li{padding-left:20px;position:relative}
+.amb-panel li::before{content:'';position:absolute;left:0;top:.68em;width:8px;height:2px;background:var(--green)}
+.amb-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* AmbientSense interactive demo */
+.amb-demo{margin-top:16px;padding:28px}
+.amb-demo h3{font-size:24px;margin-bottom:8px}.amb-demo .amb-sub{color:var(--soft);font-size:16px;max-width:72ch}
+.amb-stage{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:24px}
+.amb-room{position:relative;min-height:320px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(600px 300px at 20% 0%,rgba(54,236,140,.08),transparent),linear-gradient(180deg,#0a1730,#060d1e)}
+.amb-room.lit{background:radial-gradient(520px 320px at 78% 8%,rgba(255,214,110,.34),transparent 65%),linear-gradient(180deg,#14264a,#060d1e)}
+.amb-station{position:absolute;left:22px;top:96px;width:118px;padding:12px;border:1.5px solid var(--green);border-radius:12px;background:rgba(6,18,36,.92);font:600 12px/1.5 var(--mono);color:var(--ice);z-index:3}
+.amb-station b{color:var(--green);display:block;font-size:13px}
+.amb-beam{position:absolute;left:140px;top:112px;width:0;height:0;border-top:58px solid transparent;border-bottom:58px solid transparent;border-left:230px solid rgba(54,236,140,.10);transition:opacity .4s}
+.amb-person{position:absolute;right:36px;top:118px;width:34px;height:86px;transition:transform 1.6s ease;z-index:2}
+.amb-person::before{content:'';position:absolute;left:8px;top:0;width:18px;height:18px;border-radius:50%;background:var(--ice)}
+.amb-person::after{content:'';position:absolute;left:13px;top:22px;width:8px;height:64px;border-radius:6px;background:var(--ice)}
+.amb-room.walk .amb-person{transform:translateX(-150px)}
+.amb-lamp{position:absolute;right:44px;top:22px;width:26px;height:26px;border-radius:50%;border:2px solid #7d8fb3;background:#22345c;transition:.4s;z-index:2}
+.amb-room.lit .amb-lamp{background:#ffd66e;border-color:#ffd66e;box-shadow:0 0 42px 14px rgba(255,214,110,.45)}
+.amb-table{position:absolute;left:26px;bottom:34px;width:170px;height:12px;border-radius:6px;background:#2a4068}
+.amb-ripple{position:absolute;left:76px;bottom:52px;width:18px;height:18px;border:2px solid var(--green);border-radius:50%;opacity:0}
+.amb-room.knock .amb-ripple{animation:ambrip 1s ease-out 2}
+@keyframes ambrip{from{transform:scale(.4);opacity:.95}to{transform:scale(4.2);opacity:0}}
+.amb-chips{position:absolute;left:16px;right:16px;bottom:12px;display:flex;flex-wrap:wrap;gap:7px;z-index:3}
+.amb-chip{font:600 11px var(--mono);padding:5px 8px;border:1px solid var(--line-2);border-radius:999px;color:var(--dim);background:rgba(5,10,23,.8);transition:.3s}
+.amb-chip.on{color:var(--green-ink);background:var(--green);border-color:var(--green)}
+.amb-dash{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(4,8,18,.92)}
+.amb-dash h4{font:600 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.amb-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.amb-tile{border:1px solid var(--line);border-radius:12px;padding:12px}.amb-tile span{display:block;font:500 11px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}.amb-tile b{font:600 18px var(--mono);color:var(--ice)}
+.amb-status{margin-top:14px;color:var(--soft);font-size:15px;min-height:44px}
+.amb-json{margin-top:10px;background:#030712;border:1px solid var(--line);border-radius:12px;padding:14px;font:400 12.5px/1.6 var(--mono);color:#9fe8c0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:132px}
+.amb-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.amb-btns button{font:600 15px var(--sans,inherit);min-height:48px;padding:0 18px;border-radius:11px;border:1px solid var(--line-2);background:rgba(9,16,34,.85);color:var(--ink);cursor:pointer;transition:.25s}
+.amb-btns button:hover,.amb-btns button:focus-visible{border-color:var(--green);color:var(--green);transform:translateY(-1px)}
+.amb-arch{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
+.amb-node{font:600 13px var(--mono);padding:11px 14px;border:1px solid var(--line-2);border-radius:11px;color:var(--ice);background:rgba(9,16,34,.8)}
+.amb-node.core{border-color:var(--green);color:var(--green)}
+.amb-arrow{flex:1;min-width:34px;height:2px;background:repeating-linear-gradient(90deg,var(--green) 0 7px,transparent 7px 14px);background-size:28px 2px;animation:ambflow 1.1s linear infinite}
+@keyframes ambflow{to{background-position:28px 0}}
+.amb-results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.amb-result{border:1px solid var(--line);border-radius:14px;padding:18px}.amb-result b{color:var(--green);font-family:var(--mono);font-size:13px}.amb-result p{color:var(--soft);font-size:15px;margin-top:8px}
+@media(max-width:960px){.amb-stage,.amb-results{grid-template-columns:1fr}.amb-beam{border-left-width:150px}}
+@media(prefers-reduced-motion:reduce){.amb-arrow,.amb-room.knock .amb-ripple{animation:none}.amb-person{transition:none}}
+
+@media(max-width:960px){.amb-flow{grid-template-columns:1fr 1fr}.amb-events,.amb-detail{grid-template-columns:1fr}}
+@media(max-width:560px){.amb-flow{grid-template-columns:1fr}.amb-step{min-height:0}.amb-step::before{margin-bottom:22px}}
+
 /* Timeline */
 .tl{margin-top:56px;position:relative;width:min(100%,640px)}
 .tl::before,#tlp{content:'';position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:var(--line-2)}
@@ -510,6 +570,61 @@ html.js-anim dialog[open] .sheet{animation:sheet-in .55s var(--ease) both}
   </div>
 </section>
 
+
+<section id="ambientsense" aria-label="AmbientSense"><div class="wrap" data-keep>
+<p class="amb-eyebrow" data-rise>Featured embedded project · In development</p><h2 data-split>AmbientSense: a room that can explain what happened</h2><p class="lead" data-rise>An MSc embedded-systems project that detects indoor events by combining several sensors on a Raspberry Pi 3. Instead of trusting one sensor or sending raw data to the cloud, AmbientSense cross-checks evidence at the edge and reports a structured event only when the signals agree.</p>
+<ul class="tags amb-meta" data-rise aria-label="AmbientSense technologies"><li>Raspberry Pi 3</li><li>Python</li><li>MQTT</li><li>OLED</li><li>PC dashboard</li></ul>
+<ol class="amb-flow">
+<li class="amb-step glass" data-rise><h3>Sense the room</h3><p>PIR motion, ultrasonic distance, microphone, accelerometer and ambient-light sensors each observe a different part of the same event.</p></li>
+<li class="amb-step glass" data-rise><h3>Cross-check the evidence</h3><p>Each event detector combines at least two sensor types, so one misleading signal is not enough to raise an event.</p></li>
+<li class="amb-step glass" data-rise><h3>Decide at the edge</h3><p>Detection runs locally on the Raspberry Pi. A confirmed event is shown on the OLED display and written to the local log without waiting for a cloud service.</p></li>
+<li class="amb-step glass" data-rise><h3>Report and review</h3><p>Events are published over MQTT for review on a PC dashboard, with store-and-forward reporting designed to survive a temporary broker or network interruption.</p></li></ol>
+
+<div class="amb-demo glass" data-rise>
+<h3>Try the room: an interactive AmbientSense demo</h3>
+<p class="amb-sub">This is a browser simulation of the detection logic, not live hardware. Press a scenario and watch two or more sensors agree before AmbientSense reports one structured JSON event.</p>
+<div class="amb-stage">
+<div class="amb-room" id="ambRoom" aria-hidden="true">
+<div class="amb-beam"></div><div class="amb-station"><b>AmbientSense</b>Raspberry Pi 3<br>OLED · local log</div>
+<div class="amb-lamp"></div><div class="amb-person"></div><div class="amb-table"></div><div class="amb-ripple"></div>
+<div class="amb-chips"><span class="amb-chip" data-chip="pir">PIR</span><span class="amb-chip" data-chip="ultra">Ultrasonic</span><span class="amb-chip" data-chip="mic">Microphone</span><span class="amb-chip" data-chip="accel">Accelerometer</span><span class="amb-chip" data-chip="light">Light</span></div>
+</div>
+<div class="amb-dash">
+<h4>PC dashboard (simulation)</h4>
+<div class="amb-tiles">
+<div class="amb-tile"><span>Distance</span><b id="ambDist">1.70 m</b></div>
+<div class="amb-tile"><span>Presence (PIR)</span><b id="ambPir">—</b></div>
+<div class="amb-tile"><span>Ambient light</span><b id="ambLux">—</b></div>
+<div class="amb-tile"><span>Last event</span><b id="ambLast">none</b></div>
+</div>
+<p class="amb-status" id="ambStatus" aria-live="polite">Room quiet. No event reported.</p>
+<pre class="amb-json" id="ambJson" aria-label="AmbientSense JSON event">{ "event": null, "status": "waiting" }</pre>
+</div>
+</div>
+<div class="amb-btns" role="group" aria-label="AmbientSense demo scenarios">
+<button type="button" data-amb="walk">Walk toward the station</button>
+<button type="button" data-amb="knock">Knock once</button>
+<button type="button" data-amb="light">Leave the light on</button>
+<button type="button" data-amb="reset">Reset room</button>
+</div>
+<div class="amb-arch" aria-label="AmbientSense architecture">
+<span class="amb-node">Sensors</span><span class="amb-arrow"></span><span class="amb-node core">Raspberry Pi 3 · decides at the edge</span><span class="amb-arrow"></span><span class="amb-node">MQTT</span><span class="amb-arrow"></span><span class="amb-node">PC dashboard</span><span class="amb-arrow"></span><span class="amb-node">OLED + local log</span>
+</div>
+<div class="amb-results">
+<div class="amb-result"><b>B1 · WORKING LIVE</b><p>Single knock detected on the real hardware; a double knock is rejected.</p></div>
+<div class="amb-result"><b>A1 · IN TUNING</b><p>Approach detection is being tuned from measured recordings; PIR behaviour is the current blocker.</p></div>
+<div class="amb-result"><b>C5 · NEXT</b><p>Empty-room light detection follows once presence sensing is reliable. No finished-product claim yet.</p></div>
+</div>
+</div>
+<div class="amb-events">
+<article class="amb-event glass" data-rise><span class="amb-code">A1</span><h3>Person approaching</h3><p>The ultrasonic sensor watches the distance fall while the PIR confirms a warm, moving presence. That combination is designed to separate a person walking toward the station from an object simply entering the beam.</p><p class="amb-sensors">HC-SR04 ultrasonic + HC-SR501 PIR</p></article>
+<article class="amb-event glass" data-rise><span class="amb-code">B1</span><h3>Single knock</h3><p>A short sound and a matching vibration must arrive together. In live hardware testing, a single knock is detected and a double knock is rejected.</p><p class="amb-sensors">INMP441 microphone + MPU-6050 accelerometer</p></article>
+<article class="amb-event glass" data-rise><span class="amb-code">C5</span><h3>Light left on in an empty room</h3><p>Sustained ambient light is combined with presence and distance evidence. If the room stays lit while nobody is detected there, AmbientSense can report wasted lighting rather than reacting to light alone.</p><p class="amb-sensors">VEML7700 light + PIR + ultrasonic</p></article></div>
+<div class="amb-detail">
+<div class="amb-panel glass" data-rise><h3>Built as one sensing station</h3><ul><li>Raspberry Pi 3 running the detectors locally</li><li>HC-SR501 PIR and HC-SR04 ultrasonic sensing</li><li>INMP441 I2S microphone and MPU-6050 accelerometer</li><li>VEML7700 ambient-light sensor and SSD1306 OLED</li><li>JSON events, local logging, MQTT reporting and a PC dashboard</li></ul></div>
+<div class="amb-panel glass" data-rise><h3>Current status</h3><p>Hardware bring-up is complete and the knock detector is working live. Approach and empty-room detection are in measured tuning, so the project is presented as in development—not as a finished product.</p><div class="amb-actions"><a class="btn main" href="https://github.com/wasi5xd-design/ambientsense" target="_blank" rel="noopener">View AmbientSense on GitHub ↗</a></div></div>
+</div></div></section>
+
 <section id="experience">
   <div class="wrap"><div class="side" data-keep>
     <h2 data-split>Every step added a layer</h2>
@@ -681,7 +796,66 @@ var I18N_IT={
  "Impact":"Impatto","Skill groups":"Gruppi di competenze","Filter projects":"Filtra i progetti",
  "Terminal":"Terminale","Terminal output":"Output del terminale",
  "MikroTik, Cisco, VLAN, VPN, Fibre, Firewalls, IoT":"MikroTik, Cisco, VLAN, VPN, fibra, firewall, IoT",
- "Open menu":"Apri il menu","Close menu":"Chiudi il menu"
+ "Open menu":"Apri il menu","Close menu":"Chiudi il menu",
+ "Featured embedded project · In development":"Progetto embedded in evidenza · In sviluppo",
+ "AmbientSense: a room that can explain what happened":"AmbientSense: una stanza che sa spiegare cosa è successo",
+ "An MSc embedded-systems project that detects indoor events by combining several sensors on a Raspberry Pi 3. Instead of trusting one sensor or sending raw data to the cloud, AmbientSense cross-checks evidence at the edge and reports a structured event only when the signals agree.":"Un progetto di sistemi embedded della laurea magistrale che rileva eventi indoor combinando più sensori su un Raspberry Pi 3. Invece di fidarsi di un solo sensore o inviare dati grezzi al cloud, AmbientSense confronta le evidenze all’edge e segnala un evento strutturato solo quando i segnali concordano.",
+ "PC dashboard":"Dashboard PC",
+ "Sense the room":"Rilevare la stanza",
+ "PIR motion, ultrasonic distance, microphone, accelerometer and ambient-light sensors each observe a different part of the same event.":"Sensori PIR di movimento, distanza a ultrasuoni, microfono, accelerometro e luce ambientale osservano ciascuno una parte diversa dello stesso evento.",
+ "Cross-check the evidence":"Confrontare le evidenze",
+ "Each event detector combines at least two sensor types, so one misleading signal is not enough to raise an event.":"Ogni rilevatore di evento combina almeno due tipi di sensore, così un singolo segnale fuorviante non basta a generare un evento.",
+ "Decide at the edge":"Decidere all’edge",
+ "Detection runs locally on the Raspberry Pi. A confirmed event is shown on the OLED display and written to the local log without waiting for a cloud service.":"Il rilevamento avviene localmente sul Raspberry Pi. Un evento confermato viene mostrato sul display OLED e scritto nel log locale senza attendere un servizio cloud.",
+ "Report and review":"Segnalare e analizzare",
+ "Events are published over MQTT for review on a PC dashboard, with store-and-forward reporting designed to survive a temporary broker or network interruption.":"Gli eventi vengono pubblicati via MQTT per essere analizzati su una dashboard PC, con segnalazione store-and-forward progettata per resistere a un’interruzione temporanea del broker o della rete.",
+ "Person approaching":"Persona in avvicinamento",
+ "The ultrasonic sensor watches the distance fall while the PIR confirms a warm, moving presence. That combination is designed to separate a person walking toward the station from an object simply entering the beam.":"Il sensore a ultrasuoni osserva la distanza diminuire mentre il PIR conferma una presenza calda in movimento. Questa combinazione è progettata per distinguere una persona che si avvicina alla stazione da un oggetto che entra semplicemente nel fascio.",
+ "HC-SR04 ultrasonic + HC-SR501 PIR":"Ultrasuoni HC-SR04 + PIR HC-SR501",
+ "Single knock":"Colpo singolo",
+ "A short sound and a matching vibration must arrive together. In live hardware testing, a single knock is detected and a double knock is rejected.":"Un suono breve e una vibrazione corrispondente devono arrivare insieme. Nei test live sull’hardware, un colpo singolo viene rilevato e un doppio colpo viene respinto.",
+ "INMP441 microphone + MPU-6050 accelerometer":"Microfono INMP441 + accelerometro MPU-6050",
+ "Light left on in an empty room":"Luce lasciata accesa in una stanza vuota",
+ "Sustained ambient light is combined with presence and distance evidence. If the room stays lit while nobody is detected there, AmbientSense can report wasted lighting rather than reacting to light alone.":"La luce ambientale sostenuta viene combinata con le evidenze di presenza e distanza. Se la stanza resta illuminata mentre non viene rilevata alcuna persona, AmbientSense può segnalare uno spreco di illuminazione invece di reagire alla sola luce.",
+ "VEML7700 light + PIR + ultrasonic":"Luce VEML7700 + PIR + ultrasuoni",
+ "Built as one sensing station":"Costruito come un’unica stazione di rilevamento",
+ "Raspberry Pi 3 running the detectors locally":"Raspberry Pi 3 che esegue localmente i rilevatori",
+ "HC-SR501 PIR and HC-SR04 ultrasonic sensing":"Rilevamento PIR HC-SR501 e a ultrasuoni HC-SR04",
+ "INMP441 I2S microphone and MPU-6050 accelerometer":"Microfono I2S INMP441 e accelerometro MPU-6050",
+ "VEML7700 ambient-light sensor and SSD1306 OLED":"Sensore di luce ambientale VEML7700 e OLED SSD1306",
+ "JSON events, local logging, MQTT reporting and a PC dashboard":"Eventi JSON, registrazione locale, segnalazione MQTT e dashboard su PC",
+ "Current status":"Stato attuale",
+ "Hardware bring-up is complete and the knock detector is working live. Approach and empty-room detection are in measured tuning, so the project is presented as in development—not as a finished product.":"L’avviamento dell’hardware è completo e il rilevatore di colpi funziona live. Il rilevamento di avvicinamento e stanza vuota è in fase di taratura misurata, quindi il progetto è presentato come in sviluppo, non come prodotto finito.",
+ "View AmbientSense on GitHub ↗":"Vedi AmbientSense su GitHub ↗",
+ "Try the room: an interactive AmbientSense demo":"Prova la stanza: demo interattiva di AmbientSense",
+ "This is a browser simulation of the detection logic, not live hardware. Press a scenario and watch two or more sensors agree before AmbientSense reports one structured JSON event.":"Questa è una simulazione nel browser della logica di rilevamento, non hardware live. Premi uno scenario e osserva due o più sensori concordare prima che AmbientSense segnali un evento JSON strutturato.",
+ "Ultrasonic":"Ultrasuoni",
+ "Microphone":"Microfono",
+ "Accelerometer":"Accelerometro",
+ "Light":"Luce",
+ "PC dashboard (simulation)":"Dashboard PC (simulazione)",
+ "Distance":"Distanza",
+ "Presence (PIR)":"Presenza (PIR)",
+ "Ambient light":"Luce ambientale",
+ "Last event":"Ultimo evento",
+ "none":"nessuno",
+ "Room quiet. No event reported.":"Stanza tranquilla. Nessun evento segnalato.",
+ "AmbientSense demo scenarios":"Scenari demo AmbientSense",
+ "Walk toward the station":"Cammina verso la stazione",
+ "Knock once":"Bussa una volta",
+ "Leave the light on":"Lascia la luce accesa",
+ "Reset room":"Ripristina la stanza",
+ "AmbientSense architecture":"Architettura AmbientSense",
+ "Sensors":"Sensori",
+ "Raspberry Pi 3 · decides at the edge":"Raspberry Pi 3 · decide all’edge",
+ "OLED + local log":"OLED + log locale",
+ "B1 · WORKING LIVE":"B1 · FUNZIONA LIVE",
+ "Single knock detected on the real hardware; a double knock is rejected.":"Colpo singolo rilevato sull’hardware reale; un doppio colpo viene respinto.",
+ "A1 · IN TUNING":"A1 · IN TARATURA",
+ "Approach detection is being tuned from measured recordings; PIR behaviour is the current blocker.":"Il rilevamento di avvicinamento viene tarato da registrazioni misurate; il comportamento del PIR è il blocco attuale.",
+ "C5 · NEXT":"C5 · PROSSIMO",
+ "Empty-room light detection follows once presence sensing is reliable. No finished-product claim yet.":"Il rilevamento della luce in stanza vuota seguirà quando il sensore di presenza sarà affidabile. Nessuna pretesa di prodotto finito, per ora.",
+ "AmbientSense JSON event":"Evento JSON AmbientSense"
 };
 var currentLang=(function(){
   try{var s=localStorage.getItem("wa-lang");if(s==="it"||s==="en")return s;}catch(e){}
@@ -705,7 +879,8 @@ var HEADING_IT={
  "Where the route goes next":"Le prossime tappe del percorso",
  "Ask the terminal":"Chiedi al terminale",
  "What I can do on your network":"Cosa posso fare sulla tua rete",
- "Let’s build a network that stays up.":"Costruiamo una rete che resta sempre attiva."
+ "Let’s build a network that stays up.":"Costruiamo una rete che resta sempre attiva.",
+ "AmbientSense: a room that can explain what happened":"AmbientSense: una stanza che sa spiegare cosa è successo"
 };
 function renderHeadings(){
   splitHeadings.forEach(function(h){
@@ -1235,13 +1410,14 @@ $("#msheet").addEventListener("click",function(e){
   if(b){renderProjectModal(+b.getAttribute("data-go"));$("#msheet").scrollTop=0;var x=$("#msheet .x");if(x)x.focus({preventScroll:true});return;}
   if(e.target.closest("[data-discuss]"))closeDialog($("#modal"));
 });
+function openProject(i){var pr=PROJECTS[((i%PROJECTS.length)+PROJECTS.length)%PROJECTS.length];if(pr&&pr.id==="ambientsense"){closeDialog($("#modal"));var t=document.getElementById("ambientsense");if(t){t.scrollIntoView({behavior:"smooth",block:"start"});history.replaceState(null,"","#ambientsense");}return;}renderProjectModal(i);openDialog($("#modal"));}
 $("#grid").addEventListener("click",function(e){
   var c=e.target.closest(".proj");
-  if(c&&!String(window.getSelection())){renderProjectModal(+c.getAttribute("data-i"));openDialog($("#modal"));}
+  if(c&&!String(window.getSelection()))openProject(+c.getAttribute("data-i"));
 });
 $("#grid").addEventListener("keydown",function(e){
   var c=e.target.closest(".proj");
-  if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();renderProjectModal(+c.getAttribute("data-i"));openDialog($("#modal"));}
+  if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openProject(+c.getAttribute("data-i"));}
 });
 
 /* ---------- CV dialog ---------- */
@@ -2211,6 +2387,45 @@ applyLanguage(currentLang,true);
 measure();
 onScrollFx();
 requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+var room=document.getElementById("ambRoom");if(!room)return;
+var dist=document.getElementById("ambDist"),pir=document.getElementById("ambPir"),lux=document.getElementById("ambLux"),
+last=document.getElementById("ambLast"),status=document.getElementById("ambStatus"),json=document.getElementById("ambJson");
+var timers=[],lastKey="quiet";
+var TXT={
+ quiet:{en:"Room quiet. No event reported.",it:"Stanza tranquilla. Nessun evento segnalato."},
+ walkWait:{en:"Distance falling and PIR sees a warm moving presence… cross-checking.",it:"Distanza in calo e PIR rileva una presenza calda in movimento… confronto in corso."},
+ walk:{en:"A1 confirmed: ultrasonic + PIR agree. Event sent over MQTT.",it:"A1 confermato: ultrasuoni + PIR concordano. Evento inviato via MQTT."},
+ knockWait:{en:"Short sound heard… waiting for matching vibration.",it:"Suono breve rilevato… in attesa della vibrazione corrispondente."},
+ knock:{en:"B1 confirmed: microphone + accelerometer agree within the time window.",it:"B1 confermato: microfono + accelerometro concordano nella finestra temporale."},
+ lightWait:{en:"Room is lit, but PIR and distance show nobody there… checking it stays that way.",it:"La stanza è illuminata, ma PIR e distanza non mostrano nessuno… verifica in corso."},
+ light:{en:"C5 confirmed: sustained light in an empty room. Wasted lighting reported.",it:"C5 confermato: luce sostenuta in una stanza vuota. Spreco di illuminazione segnalato."},
+ none:{en:"none",it:"nessuno"}
+};
+function lang(){try{return localStorage.getItem("wa-lang")==="it"?"it":"en";}catch(e){return "en";}}
+function say(k){lastKey=k;status.textContent=TXT[k][lang()];}
+function chips(list){room.querySelectorAll(".amb-chip").forEach(function(c){c.classList.toggle("on",list.indexOf(c.getAttribute("data-chip"))>-1);});}
+function later(fn,ms){timers.push(setTimeout(fn,ms));}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+function emit(code,name,evidence){last.textContent=code;json.textContent=JSON.stringify({event:code,name:name,source:"ambientsense-pi3",evidence:evidence,transport:"MQTT",simulated:true},null,2);}
+function reset(){clearTimers();room.className="amb-room";chips([]);dist.textContent="1.70 m";pir.textContent="—";lux.textContent="—";last.textContent=TXT.none[lang()];json.textContent='{ "event": null, "status": "waiting" }';say("quiet");}
+var actions={
+ walk:function(){reset();room.classList.add("walk");chips(["ultra","pir"]);pir.textContent="HIGH";say("walkWait");
+   ["1.40 m","1.05 m","0.72 m"].forEach(function(d,i){later(function(){dist.textContent=d;},450*(i+1));});
+   later(function(){say("walk");emit("A1","person_approaching",{distance_m:0.72,pir:"HIGH"});},1700);},
+ knock:function(){reset();room.classList.add("knock");chips(["mic"]);say("knockWait");
+   later(function(){chips(["mic","accel"]);say("knock");emit("B1","single_knock",{audio:"peak",vibration:"peak",offset_ms:42});},800);},
+ light:function(){reset();room.classList.add("lit");chips(["light","pir","ultra"]);pir.textContent="LOW";lux.textContent="high";say("lightWait");
+   later(function(){say("light");emit("C5","light_on_empty_room",{light:"sustained_high",pir:"LOW",distance_m:1.70});},1500);},
+ reset:reset
+};
+document.querySelectorAll("[data-amb]").forEach(function(b){b.addEventListener("click",function(){actions[b.getAttribute("data-amb")]();});});
+document.querySelectorAll(".lang-switch button").forEach(function(b){b.addEventListener("click",function(){setTimeout(function(){say(lastKey);if(last.textContent==="none"||last.textContent==="nessuno")last.textContent=TXT.none[lang()];},60);});});
 })();
 </script>
 </body>
